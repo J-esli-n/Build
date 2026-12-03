@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f9f6">
+    <meta name="description" content="A personal memory inbox for physical items, useful links, and notes.">
+    <title>FindLater — your personal memory inbox</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="FindLater home">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span class="brand-copy"><strong>FindLater</strong><small>Personal memory inbox</small></span>
+        </a>
+        <button class="button button-primary sidebar-add" type="button" data-open-form>＋ Add entry</button>
+        <p class="nav-label">YOUR SPACE</p>
+        <nav class="nav-list" aria-label="Collection filters">
+          <button class="nav-item is-active" type="button" data-view="home" aria-pressed="true"><span aria-hidden="true">⌂</span>Home</button>
+          <button class="nav-item" type="button" data-view="inbox" data-inbox-filter aria-pressed="false"><span aria-hidden="true">⌑</span>Inbox <span class="nav-count" id="inbox-count">0</span></button>
+        </nav>
+        <section class="sidebar-note">
+          <strong>Private by default</strong>
+          <p>Your entries stay in this browser on this device.</p>
+        </section>
+        <p class="sidebar-foot">FindLater · A little memory for later.</p>
+      </aside>
+
+      <main class="main-content">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h1>Your memory, organized.</h1>
+            <p class="page-subtitle">Save the little things. Find them when it matters.</p>
+          </div>
+          <button class="button button-primary header-add" type="button" data-open-form>＋ Add something</button>
+        </header>
+
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search your collection</span>
+          <input id="search-input" type="search" autocomplete="off" placeholder="Try “spare key”, “garage”, or “gardening”">
+          <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+        </label>
+
+        <div class="collection-toolbar">
+          <div class="filter-list" role="group" aria-label="Filter by entry type">
+            <button class="filter-chip is-selected" type="button" data-type-filter="all" aria-pressed="true">All <span id="all-count">0</span></button>
+            <button class="filter-chip" type="button" data-type-filter="item" aria-pressed="false">Items</button>
+            <button class="filter-chip" type="button" data-type-filter="link" aria-pressed="false">Links</button>
+            <button class="filter-chip" type="button" data-type-filter="note" aria-pressed="false">Notes</button>
+          </div>
+          <button class="clear-filters" id="clear-filters" type="button" hidden>Clear filters</button>
+        </div>
+
+        <div class="content-grid">
+          <section class="collection" aria-labelledby="recent-heading">
+            <div class="section-heading">
+              <div>
+                <h2 id="recent-heading">Recently saved</h2>
+                <p id="collection-summary">Everything in one searchable place.</p>
+              </div>
+              <label class="sort-control">Sort
+                <select id="sort-select" aria-label="Sort saved entries">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="title">Title A–Z</option>
+                </select>
+              </label>
+            </div>
+            <div id="entry-list" class="entry-list" aria-live="polite"></div>
+            <section class="empty-state" id="empty-state" hidden>
+              <div class="empty-mark" aria-hidden="true">✦</div>
+              <h2 id="empty-title">Your memory is a blank page.</h2>
+              <p id="empty-copy">Start with something you often forget where you put.</p>
+              <button class="button button-primary" type="button" data-open-form>＋ Save your first memory</button>
+            </section>
+          </section>
+
+          <aside class="quick-panel" aria-labelledby="quick-heading">
+            <h2 id="quick-heading">Quick capture</h2>
+            <p>Save a thought before it slips away.</p>
+            <button class="button button-secondary" type="button" data-open-form data-entry-type="item">＋ Add an item</button>
+            <button class="button button-secondary" type="button" data-open-form data-entry-type="link">↗ Save a link</button>
+            <button class="button button-secondary" type="button" data-open-form data-entry-type="note">✎ Write a note</button>
+            <div class="quick-tip">
+              <strong>Make it searchable</strong>
+              <span>A clear title and one useful detail are usually enough.</span>
+            </div>
+            <p class="storage-status"><span aria-hidden="true">✓</span> Saved on this device</p>
+          </aside>
+        </div>
+
+        <footer class="mobile-footer">
+          <span>FindLater</span>
+          <span>Saved in this browser</span>
+        </footer>
+      </main>
+    </div>
+
+    <dialog class="entry-dialog" id="entry-dialog" aria-labelledby="dialog-title">
+      <form id="entry-form" novalidate>
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">SAVE FOR LATER</p>
+            <h2 id="dialog-title">Add a memory</h2>
+          </div>
+          <button class="icon-button" type="button" id="close-dialog" aria-label="Close form">×</button>
+        </div>
+        <p class="dialog-intro">Save now; organize it later.</p>
+
+        <label class="field-label" for="entry-type">What are you saving?</label>
+        <select class="field-control type-select" id="entry-type" name="type">
+          <option value="item">Item</option>
+          <option value="link">Link</option>
+          <option value="note">Note</option>
+        </select>
+
+        <label class="field-label" for="entry-title">Title</label>
+        <input class="field-control" id="entry-title" name="title" maxlength="120" placeholder="e.g. Spare house key" required>
+
+        <div id="location-field">
+          <label class="field-label" for="entry-location">Where is it?</label>
+          <input class="field-control" id="entry-location" name="location" maxlength="240" placeholder="e.g. Home → Hall → Top drawer">
+        </div>
+
+        <div id="url-field" hidden>
+          <label class="field-label" for="entry-url">Web link</label>
+          <input class="field-control" id="entry-url" name="url" type="url" inputmode="url" placeholder="https://example.com/article">
+        </div>
+
+        <label class="field-label" for="entry-details" id="details-label">Notes (optional)</label>
+        <textarea class="field-control field-textarea" id="entry-details" name="details" rows="4" maxlength="2000" placeholder="Add a useful detail for future you."></textarea>
+
+        <label class="field-label" for="entry-tags">Tags <span class="optional">Optional</span></label>
+        <input class="field-control" id="entry-tags" name="tags" placeholder="Home, Useful later">
+        <p class="field-hint">Separate tags with commas.</p>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <div class="dialog-actions">
+          <button class="button button-quiet" type="button" id="cancel-dialog">Cancel</button>
+          <button class="button button-primary" type="submit" id="save-entry">Save entry</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="entry-template">
+      <article class="entry-card">
+        <span class="type-mark" aria-hidden="true"></span>
+        <div class="entry-main">
+          <div class="entry-heading-row">
+            <h3 class="entry-title"></h3>
+            <span class="entry-type"></span>
+          </div>
+          <p class="entry-location"></p>
+          <p class="entry-details"></p>
+          <a class="entry-link" target="_blank" rel="noreferrer"></a>
+          <div class="entry-tags" aria-label="Tags"></div>
+          <p class="entry-updated"></p>
+        </div>
+        <div class="entry-actions">
+          <button class="icon-button edit-entry" type="button" aria-label="Edit entry">Edit</button>
+          <button class="icon-button delete-entry" type="button" aria-label="Delete entry">Delete</button>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>
