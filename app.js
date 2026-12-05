@@ -7,6 +7,7 @@ const template = document.querySelector('#entry-template');
 const emptyState = document.querySelector('#empty-state');
 const emptyTitle = document.querySelector('#empty-title');
 const emptyCopy = document.querySelector('#empty-copy');
+const collectionHeading = document.querySelector('#recent-heading');
 const searchInput = document.querySelector('#search-input');
 const typeSelect = document.querySelector('#entry-type');
 const locationField = document.querySelector('#location-field');
@@ -111,7 +112,8 @@ function render() {
 
   list.replaceChildren(...sorted.map(makeEntryCard));
   emptyState.hidden = sorted.length > 0;
-  if (state.view === 'inbox' && !sorted.length) {
+  collectionHeading.textContent = state.view === 'inbox' ? 'Inbox' : 'Your saved memories';
+  if (state.view === 'inbox' && !state.entries.some((entry) => !entry.tags?.length)) {
     emptyTitle.textContent = 'Your inbox is clear.';
     emptyCopy.textContent = 'New entries without tags will show here until you organize them.';
   } else if (!state.entries.length) {
@@ -124,9 +126,11 @@ function render() {
 
   counts.all.textContent = String(state.entries.length);
   counts.inbox.textContent = String(state.entries.filter((entry) => !entry.tags?.length).length);
-  document.querySelector('#collection-summary').textContent = state.entries.length
-    ? `${state.entries.length} ${state.entries.length === 1 ? 'memory' : 'memories'} · stored on this device`
-    : 'Everything in one searchable place.';
+  document.querySelector('#collection-summary').textContent = state.view === 'inbox'
+    ? `${sorted.length} ${sorted.length === 1 ? 'memory' : 'memories'} waiting for a tag`
+    : state.entries.length
+      ? `${state.entries.length} ${state.entries.length === 1 ? 'memory' : 'memories'} · kept on this device`
+      : 'Your items, links, and notes in one searchable place.';
   clearFilters.hidden = !query && state.type === 'all' && state.tag === 'all' && state.view === 'home';
   updateFilterButtons();
 }
