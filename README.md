@@ -40,6 +40,12 @@ Run the automated tests with:
 npm test
 ```
 
+## Host on GitHub Pages
+
+In the repository settings, open **Pages**, select **Deploy from a branch**, then choose `main` and `/ (root)`. Save and wait for the Pages deployment to finish. Open the URL shown in the Pages settings, typically `https://j-esli-n.github.io/Build/`.
+
+The app uses relative asset paths so its stylesheet and JavaScript also load when hosted under a repository subdirectory. No Node.js server is needed for static hosting.
+
 ## Project structure
 
 - `index.html`, `styles.css`, `app.js`: browser interface and interactions.
