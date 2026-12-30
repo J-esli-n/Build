@@ -10,6 +10,7 @@ FindLater is a personal memory inbox for physical items, useful links, and notes
 
 - Save entries as **Items**, **Links**, or **Notes**.
 - Record a physical item's location, such as `Home → Hallway → Top drawer`.
+- Attach an optional item photo from a JPEG, PNG, or WebP file up to 10 MB. Preview, replace, or remove it when editing.
 - Add optional notes and comma-separated tags.
 - Search titles, locations, URLs, notes, and tags; filter by entry type or tag.
 - Edit or delete saved entries.
@@ -50,7 +51,7 @@ npm test
 
 ## Privacy and limitations
 
-Entries stay in the current browser profile and are not encrypted, backed up, or synced. Clearing browser data can remove them. Do not store passwords, access codes, confidential information, or sensitive personal data. Export, cloud sync, photos, reminders, and multi-user sharing are outside the first version.
+Entries and photos stay in the current browser profile and are not encrypted, backed up, or synced. Photos are resized and compressed in the browser before saving and count toward its limited local storage. Clearing browser data can remove them. Do not store passwords, access codes, confidential information, or sensitive personal data. Export, cloud sync, reminders, and multi-user sharing are outside the first version.
 
 ## Build with Codex: eight stages
 

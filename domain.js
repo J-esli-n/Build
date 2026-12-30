@@ -2,6 +2,11 @@ export const ENTRY_TYPES = Object.freeze(['item', 'link', 'note']);
 
 const typeLabels = Object.freeze({ item: 'Item', link: 'Link', note: 'Note' });
 
+export function isItemImage(value) {
+  return typeof value === 'string' && value.length <= 600000 &&
+    /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
+}
+
 export function labelForType(type) {
   return typeLabels[type] || 'Entry';
 }
@@ -19,6 +24,9 @@ export function validateEntry(input) {
   if (!String(input.title || '').trim()) return 'Add a title.';
   if (input.type === 'item' && !String(input.location || '').trim()) {
     return 'Add where this item is stored.';
+  }
+  if (input.type === 'item' && input.image && !isItemImage(input.image)) {
+    return 'Choose a supported image that fits in local storage.';
   }
   if (input.type === 'link') {
     try {
@@ -45,6 +53,7 @@ export function createEntry(input, now = new Date().toISOString()) {
     type: input.type,
     title: String(input.title).trim(),
     location: input.type === 'item' ? String(input.location || '').trim() : '',
+    image: input.type === 'item' ? input.image || '' : '',
     url: input.type === 'link' ? String(input.url || '').trim() : '',
     details: String(input.details || '').trim(),
     tags: normalizeTags(input.tags),
