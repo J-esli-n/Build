@@ -125,6 +125,13 @@
         <div id="location-field">
           <label class="field-label" for="entry-location">Where is it?</label>
           <input class="field-control" id="entry-location" name="location" maxlength="240" placeholder="e.g. Home → Hall → Top drawer">
+          <label class="field-label" for="item-image">Item photo <span class="optional">Optional</span></label>
+          <input class="field-control" id="item-image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="image-hint">
+          <p class="field-hint" id="image-hint">JPEG, PNG, or WebP up to 10 MB. Photos stay in this browser.</p>
+          <div class="image-preview" id="image-preview" hidden>
+            <img id="preview-photo" alt="Item photo preview">
+            <button class="button button-quiet" id="remove-image" type="button">Remove photo</button>
+          </div>
         </div>
 
         <div id="url-field" hidden>
@@ -150,6 +157,7 @@
     <template id="entry-template">
       <article class="entry-card">
         <span class="type-mark" aria-hidden="true"></span>
+        <img class="entry-photo" alt="" hidden>
         <div class="entry-main">
           <div class="entry-heading-row">
             <h3 class="entry-title"></h3>

@@ -88,6 +88,7 @@ kbd { padding: 3px 7px; border: 1px solid var(--line); border-bottom-width: 2px;
 .entry-card { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: start; gap: 14px; padding: 17px; border: 1px solid #e1e8e2; border-radius: 15px; background: var(--white); box-shadow: 0 2px 7px rgb(35 55 44 / 2%); transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease; }
 .entry-card:hover { transform: translateY(-1px); border-color: #cad9cc; box-shadow: 0 7px 20px rgb(35 55 44 / 6%); }
 .type-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: var(--sage); color: var(--green-dark); font-size: 13px; font-weight: 750; }
+.entry-photo { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 13px; object-fit: cover; }
 .entry-card[data-type="link"] .type-mark { background: var(--lavender); color: #55567d; }
 .entry-card[data-type="note"] .type-mark { background: var(--warm); color: #815c36; }
 .entry-main { min-width: 0; }
@@ -137,6 +138,10 @@ kbd { padding: 3px 7px; border: 1px solid var(--line); border-bottom-width: 2px;
 .field-textarea { min-height: 100px; resize: vertical; }
 .type-select { max-width: 100%; }
 .field-hint { margin: 5px 0 0; }
+.image-preview { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.image-preview img { width: 88px; height: 72px; border: 1px solid var(--line); border-radius: 10px; object-fit: cover; }
+#item-image { padding: 8px; }
+#item-image::file-selector-button { margin-right: 10px; padding: 6px 9px; border: 0; border-radius: 6px; background: var(--sage); color: var(--green-dark); cursor: pointer; }
 .form-error { margin: 10px 0 0; color: #9a3e37; font-size: 12px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
 
@@ -179,6 +184,7 @@ kbd { padding: 3px 7px; border: 1px solid var(--line); border-bottom-width: 2px;
   .entry-list { gap: 9px; }
   .entry-card { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 13px; border-radius: 13px; }
   .type-mark { width: 36px; height: 36px; border-radius: 11px; }
+  .entry-photo { width: 36px; height: 36px; border-radius: 11px; }
   .entry-heading-row { gap: 6px; }
   .entry-title { font-size: 14px; }
   .entry-type { font-size: 9px; }

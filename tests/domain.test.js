@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createEntry, normalizeTags, searchEntries, updateEntry, validateEntry } from '../domain.js';
+import { createEntry, isItemImage, normalizeTags, searchEntries, updateEntry, validateEntry } from '../domain.js';
 
 test('normalizes comma-separated tags and removes duplicates', () => {
   assert.deepEqual(normalizeTags(' Home, useful later, #home,  '), ['home', 'useful later']);
@@ -42,4 +42,16 @@ test('searches all text fields and applies type and tag filters', () => {
   assert.deepEqual(searchEntries(entries, { query: 'balcony herbs' }).map((entry) => entry.id), ['2']);
   assert.deepEqual(searchEntries(entries, { query: 'drawer', type: 'item' }).map((entry) => entry.id), ['1']);
   assert.deepEqual(searchEntries(entries, { tag: 'garden' }).map((entry) => entry.id), ['2']);
+});
+
+test('stores optional raster photos only on items and allows removal', () => {
+  const image = 'data:image/webp;base64,YWJj';
+  const input = { type: 'item', title: 'Camera', location: 'Shelf', image };
+  const item = createEntry(input);
+  assert.equal(item.image, image);
+  assert.equal(updateEntry(item, { ...input, image: '' }).image, '');
+  assert.equal(createEntry({ type: 'note', title: 'Note', image }).image, '');
+  assert.equal(isItemImage('https://example.com/photo.png'), false);
+  assert.equal(isItemImage('data:image/svg+xml;base64,YWJj'), false);
+  assert.ok(validateEntry({ ...input, image: 'invalid' }));
 });
